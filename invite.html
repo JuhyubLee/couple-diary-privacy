@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>우리의 기록 – 파트너 초대</title>
+  <meta name="description" content="파트너가 보낸 초대 코드로 우리의 기록에서 함께 일기를 써요." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="우리의 기록" />
+  <meta property="og:title" content="우리의 기록에 함께해요!" />
+  <meta property="og:description" content="파트너가 보낸 초대 링크예요. 눌러서 앱을 열면 바로 연결돼요." />
+  <meta property="og:url" content="https://juhyublee.github.io/couple-diary-privacy/invite.html" />
+  <meta name="twitter:card" content="summary" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+    }
+    header {
+      background: #FF6B9D;
+      color: white;
+      padding: 40px 24px 32px;
+      text-align: center;
+    }
+    header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    header p  { font-size: 14px; opacity: 0.85; }
+    main {
+      max-width: 480px;
+      margin: 32px auto;
+      padding: 0 20px 48px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .label { font-size: 14px; color: #777; margin-bottom: 10px; }
+    .code {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: 10px;
+      color: #FF6B9D;
+      padding-left: 10px;
+      margin-bottom: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 12px;
+      border: 2px solid #FF6B9D;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      background: white;
+      color: #FF6B9D;
+      margin-bottom: 12px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,107,157,0.2); }
+    .btn.primary { background: #FF6B9D; color: white; }
+    .btn.dark { background: #111; border-color: #111; color: white; }
+    .btn:last-child { margin-bottom: 0; }
+    .hint { font-size: 13px; color: #999; margin-top: 12px; }
+    .toast {
+      display: none;
+      font-size: 13px;
+      color: #FF6B9D;
+      margin-top: 10px;
+    }
+    .toast.show { display: block; }
+    #store { display: none; }
+    #store.show { display: block; }
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #FF6B9D;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #FFE4F0;
+      text-align: left;
+    }
+    ol { padding-left: 22px; text-align: left; }
+    li { font-size: 14px; color: #555; margin-bottom: 8px; }
+    li b { color: #333; }
+    .steps p { font-size: 13px; color: #888; margin-top: 12px; text-align: left; }
+    .invalid { font-size: 15px; color: #555; }
+    .invalid a { color: #FF6B9D; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+      padding: 24px;
+      border-top: 1px solid #eee;
+    }
+    footer a { color: #aaa; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💑 우리의 기록</h1>
+    <p>파트너 초대</p>
+  </header>
+
+  <main>
+    <section class="card" id="code-card">
+      <div class="label">파트너가 보낸 초대 코드</div>
+      <div class="code" id="code">------</div>
+      <button class="btn primary" id="open-app" type="button">앱에서 열기</button>
+      <button class="btn" id="copy-code" type="button">코드 복사</button>
+      <div class="toast" id="copy-toast">코드를 복사했어요</div>
+      <div class="hint">앱이 설치되어 있으면 바로 연결 화면이 열려요.</div>
+    </section>
+
+    <section class="card invalid" id="invalid-card" style="display:none">
+      초대 코드를 찾지 못했어요.<br />
+      파트너에게 받은 링크를 다시 눌러 주세요.<br />
+      앱의 <b>초대 코드가 있어요</b>에서 6자리 코드를 직접 입력해도 돼요.
+    </section>
+
+    <section class="card" id="store">
+      <div class="label">아직 앱이 없다면</div>
+      <a class="btn dark" id="app-store" href="https://apps.apple.com/kr/app/id6764276354" rel="noopener">
+         App Store에서 받기
+      </a>
+      <div class="hint">Android 버전은 준비 중이에요.</div>
+    </section>
+
+    <section class="card steps">
+      <h2>연결하는 방법</h2>
+      <ol>
+        <li><b>설치</b> — 우리의 기록 앱을 설치해요.</li>
+        <li><b>가입</b> — 로그인하거나 새 계정을 만들어요.</li>
+        <li><b>코드 입력</b> — 다시 이 링크를 누르거나, 앱의 <b>초대 코드가 있어요</b>에서 위 6자리 코드를 입력해요.</li>
+      </ol>
+      <p>초대 코드는 만든 지 24시간이 지나면 만료돼요. 만료됐다면 파트너에게 새 코드를 부탁해 주세요.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 우리의 기록 · <a href="privacy-policy.html">개인정보 처리방침</a>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get('c') || '').replace(/\D/g, '');
+      var code = raw.length === 6 ? raw : null;
+
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      // iPadOS 13+ reports itself as a Mac; the Mac app shares the iOS scheme.
+      var isApple = /iPhone|iPad|iPod|Macintosh/i.test(ua) && !isAndroid;
+      var scheme = isAndroid
+        ? 'com.couplediary.couple_diary'
+        : 'com.couplediary.couplediary';
+
+      var codeEl = document.getElementById('code');
+      var store = document.getElementById('store');
+      var openBtn = document.getElementById('open-app');
+      var copyBtn = document.getElementById('copy-code');
+      var toast = document.getElementById('copy-toast');
+
+      function showStore(scroll) {
+        store.className = 'show';
+        if (scroll) store.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      if (!code) {
+        document.getElementById('code-card').style.display = 'none';
+        document.getElementById('invalid-card').style.display = 'block';
+        showStore(false);
+        return;
+      }
+
+      codeEl.textContent = code;
+      document.title = '우리의 기록 – 초대 코드 ' + code;
+
+      // The deep link carries the code in the path only. A `code` query
+      // parameter would be mistaken for an auth callback by the app.
+      var appLink = scheme + '://invite/' + code;
+
+      function openApp() {
+        var left = Date.now();
+        var hidden = false;
+        function onHide() { hidden = true; }
+        document.addEventListener('visibilitychange', onHide);
+        window.addEventListener('pagehide', onHide);
+        window.location.href = appLink;
+        setTimeout(function () {
+          document.removeEventListener('visibilitychange', onHide);
+          window.removeEventListener('pagehide', onHide);
+          // Still here after 1.5s with the page visible: the app is not
+          // installed (or the browser blocked the scheme), offer the store.
+          if (!hidden && document.visibilityState === 'visible' && Date.now() - left < 4000) {
+            showStore(true);
+          }
+        }, 1500);
+      }
+
+      openBtn.addEventListener('click', openApp);
+
+      copyBtn.addEventListener('click', function () {
+        function done() {
+          toast.className = 'toast show';
+          setTimeout(function () { toast.className = 'toast'; }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done, function () { fallbackCopy(); done(); });
+        } else {
+          fallbackCopy();
+          done();
+        }
+      });
+
+      function fallbackCopy() {
+        var area = document.createElement('textarea');
+        area.value = code;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(area);
+      }
+
+      // Desktop browsers cannot open the app; show the store right away.
+      if (!isAndroid && !isApple) showStore(false);
+      if (/Macintosh/i.test(ua) && !('ontouchend' in document)) showStore(false);
+    })();
+  </script>
+</body>
+</html>
